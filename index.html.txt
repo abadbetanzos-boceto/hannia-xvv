@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV - María</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-principal: #f3cbd5;
+            --rosa-oscuro: #d48da1;
+            --dorado: #c5a059;
+            --texto: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdf6f7;
+            color: var(--texto);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- EFECTO MARIPOSAS --- */
+        .butterfly {
+            position: fixed;
+            top: -50px;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) translateX(50px) rotate(360deg);
+            }
+        }
+
+        /* --- CONTENEDOR --- */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+        }
+
+        .header-bg {
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://www.transparenttextures.com/patterns/watercolor.png');
+            padding: 40px 20px;
+        }
+
+        h1, h2 { font-family: 'Dancing Script', cursive; color: var(--rosa-oscuro); }
+
+        .foto-principal {
+            width: 250px;
+            height: 350px;
+            margin: 20px auto;
+            background-image: url('https://via.placeholder.com/400x600'); /* PON TU FOTO AQUÍ */
+            background-size: cover;
+            background-position: center;
+            border-radius: 125px 125px 20px 20px;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: var(--rosa-oscuro);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            margin: 10px 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .time-box {
+            background: var(--rosa-principal);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 65px;
+        }
+        .time-box span { display: block; font-size: 1.4rem; font-weight: bold; }
+
+        .divider { width: 60%; margin: 30px auto; border-top: 1px solid var(--rosa-principal); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-bg">
+        <p style="letter-spacing: 4px; font-size: 0.8rem;">MIS QUINCE AÑOS</p>
+        <h1 style="font-size: 4rem; margin: 10px 0;">María</h1>
+        <div class="foto-principal"></div>
+        <p style="font-weight: 600; letter-spacing: 2px;">GARCÍA CARRERA</p>
+    </div>
+
+    <div style="padding: 20px;">
+        <p style="font-size: 0.9rem; line-height: 1.6; color: #777;">
+            <i>"Hay momentos inolvidables que se atesoran en el corazón para siempre, por esa razón quiero que compartas conmigo este día tan especial."</i>
+        </p>
+        
+        <h3 style="margin-top: 30px;">SÁBADO / 07 / SEPTIEMBRE / 2026</h3>
+        
+        <div class="countdown" id="reloj">
+            <div class="time-box"><span id="days">00</span>Días</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="mins">00</span>Min</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>Ceremonia</h3>
+        <p>7:00 PM - Parroquia Espíritu Santo</p>
+        <a href="#" class="btn">VER MAPA</a>
+
+        <h3 style="margin-top: 40px;">Recepción</h3>
+        <p>9:00 PM - Salón de Eventos Royal</p>
+        <a href="#" class="btn">VER MAPA</a>
+
+        <div class="divider"></div>
+
+        <p><b>DRESS CODE:</b> FORMAL</p>
+        <p style="font-size: 0.8rem; padding: 0 40px; color: #888;">
+            Tu compañía es el mejor obsequio. Si quieres sumar un detalle extra, hemos abierto un cofre para lluvia de sobres.
+        </p>
+
+        <a href="https://wa.me/TUNUMERO" class="btn" style="background-color: #25d366; margin-top: 30px;">CONFIRMAR ASISTENCIA</a>
+    </div>
+
+</div>
+
+<script>
+    // Generador de mariposas
+    function createButterfly() {
+        const bf = document.createElement('div');
+        bf.classList.add('butterfly');
+        bf.innerText = '🦋'; // Puedes cambiarlo por 🌸 o ✨
+        bf.style.left = Math.random() * 100 + "vw";
+        bf.style.animationDuration = Math.random() * 3 + 4 + "s";
+        bf.style.opacity = Math.random();
+        bf.style.fontSize = Math.random() * 20 + 10 + "px";
+        
+        document.body.appendChild(bf);
+        
+        setTimeout(() => {
+            bf.remove();
+        }, 6000);
+    }
+    setInterval(createButterfly, 500);
+
+    // Cuenta regresiva real
+    const eventDate = new Date('Sept 7, 2026 19:00:00').getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = eventDate - now;
+        
+        document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    }, 1000);
+</script>
+
+</body>
+</html>
